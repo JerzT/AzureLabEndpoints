@@ -1,0 +1,9 @@
+---
+- name: Linux Hardening
+  hosts: all
+  become: true
+  roles:
+    - user_management
+
+
+
