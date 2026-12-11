@@ -3,7 +3,7 @@
 
 - **Issue:** https://github.com/JerzT/AzureLabEndpoints/issues/3
 - **Category:** Endpoints
-- **References:** [Links to related documentation or foundational resources]
+- **References:** https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-
 
 ---
 
@@ -75,9 +75,8 @@ Once a new computer is joined to the domain, placed in the target OU, and Group 
 
 #### Code
 
+No code needed for this.
 
-
-(For larger code sections, prefer referencing the corresponding files in the repository instead of duplicating their entire contents.)
 #### Tests
 
 For test check if machine in OU has access to laps password
