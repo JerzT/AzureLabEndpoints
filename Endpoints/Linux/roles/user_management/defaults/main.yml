@@ -1,0 +1,15 @@
+---
+users:
+  - name: admin
+    groups: sudo
+    shell: /bin/bash
+    state: present
+
+  - name: developer
+    groups: developers
+    shell: /bin/bash
+    state: present
+
+managed_groups:
+  - administrators
+  - developers
