@@ -3,7 +3,9 @@
 
 - **Issue:** https://github.com/JerzT/AzureLabEndpoints/issues/3
 - **Category:** ENDPOINTS
-- **References:** [Links to related documentation or foundational resources]
+- **References:**
+  [AD DS config](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-),
+  [OU config](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-)
 
 ---
 
@@ -12,7 +14,7 @@
 | Version | Date       | Author |
 | ------- | ---------- | ------ |
 | 1.0     | 2026-12-11 | Piotr May |
-|         |            |        |
+| 1.01    | 2026-12-13 | Marcin Szablak |
 
 ---
 
