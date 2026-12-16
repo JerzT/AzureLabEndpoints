@@ -5,7 +5,8 @@
 - **Category:** ENDPOINTS
 - **References:**
   [AD DS config](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-),
-  [OU config](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-)
+  [DC config](https://www.server-world.info/en/note?os=Windows_Server_2025&p=active_directory&f=2),
+  [OU config](https://learn.microsoft.com/en-us/entra/identity/domain-services/create-ou)
 
 ---
 
@@ -15,6 +16,7 @@
 | ------- | ---------- | ------ |
 | 1.0     | 2026-12-11 | Piotr May |
 | 1.01    | 2026-12-13 | Marcin Szablak |
+| 1.02    | 2026-12-15 | Marcin Szablak |
 
 ---
 
@@ -30,6 +32,7 @@ Here we will describe how to setup a LAPS in Windows Server
 2. Active Directory Domain Services (AD DS) installed
 3. Server promoted to a Domain Controller (DC)
 4. A single Organizational Unit (OU)
+5. Test machine connected to Domain Controller and added to Organizational Unit
 
 ### Installation
 
@@ -44,7 +47,7 @@ Here we will describe how to setup a LAPS in Windows Server
 #### Grant Computer Objects Permission to Write Passwords
 
 1. In PowerShell, run:
-
+    
    `Set-LapsADComputerSelfPermission -Identity "OU={OU_name},DC={domain_part1},DC={domain_part2}"`
 
 2. Synchronize replication across domain controllers:
@@ -71,18 +74,20 @@ Additional Windows LAPS policy settings can also be configured here depending on
 
 ### Expected Result
 
-Once a new computer is joined to the domain, placed in the target OU, and Group Policy is updated (`gpupdate /force`), you can retrieve the generated password in PowerShell using:
+Once a new computer is joined to the domain, placed in the target OU. On new computer force Group Policy by using (` gpupdate /force `). After that check summary of the GPO using (` gpresult /r `) to be sure GP is applied. 
 
-`Get-LapsADPassword -Identity "PC01" -AsPlainText`
+On our DC you can retrieve the generated password in PowerShell using:
+
+`Get-LapsADPassword -Identity "Name of machine" -AsPlainText`
 
 #### Code
 
-Node 
+None 
 
 #### Tests
 
-For test you should add a device to the AD and check password
+Log to account on machine connected to AD by using credentials returned by
+
+`Get-LapsADPassword -Identity "Name of machine" -AsPlainText` 
 
 #### Additional Information
-
-
